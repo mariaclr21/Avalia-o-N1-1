@@ -1,0 +1,23 @@
+{
+  "name": "mercadinho-24h",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "workers/*",
+    "shared"
+  ],
+  "scripts": {
+    "build": "npm run build -w @mercadinho/shared && npm run build -w @mercadinho/api-gateway && npm run build -w @mercadinho/catalog && npm run build -w @mercadinho/order && npm run build -w @mercadinho/payment && npm run build -w @mercadinho/inventory && npm run build -w @mercadinho/order-processor && npm run build -w @mercadinho/frontend",
+    "dev": "concurrently -n gw,cat,ord,pay,inv,wrk,fe -c blue,green,yellow,magenta,cyan,red,white \"npm run dev -w @mercadinho/api-gateway\" \"npm run dev -w @mercadinho/catalog\" \"npm run dev -w @mercadinho/order\" \"npm run dev -w @mercadinho/payment\" \"npm run dev -w @mercadinho/inventory\" \"npm run dev -w @mercadinho/order-processor\" \"npm run dev -w @mercadinho/frontend\"",
+    "dev:services": "concurrently -n gw,cat,ord,pay,inv,wrk -c blue,green,yellow,magenta,cyan,red \"npm run dev -w @mercadinho/api-gateway\" \"npm run dev -w @mercadinho/catalog\" \"npm run dev -w @mercadinho/order\" \"npm run dev -w @mercadinho/payment\" \"npm run dev -w @mercadinho/inventory\" \"npm run dev -w @mercadinho/order-processor\"",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "postinstall": "npm run build -w @mercadinho/shared"
+}
